@@ -10,15 +10,17 @@ use dokuwiki\Extension\Event;
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  * @author     Mark C. Prins <mprins@users.sf.net>
  * @author     Marius Rieder <marius.rieder@durchmesser.ch>
+ *
+ * @phpcs:disable Squiz.Classes.ValidClassName.NotPascalCase
  */
 class action_plugin_webmaster extends ActionPlugin
 {
-    public function register(EventHandler $controller)
+    public function register(EventHandler $controller): void
     {
         $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', $this, 'addVerifyHeaders', []);
     }
 
-    public function addVerifyHeaders(Event $event, $param)
+    public function addVerifyHeaders(Event $event): void
     {
         if (empty($event->data) || empty($event->data['meta'])) {
             return;

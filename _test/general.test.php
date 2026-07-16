@@ -15,20 +15,24 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+use dokuwiki\MailUtils;
+
 /**
  * General tests for the webmaster plugin
  *
  * @group plugin_webmaster
  * @group plugins
  */
-class general_plugin_webmaster_test extends DokuWikiTest {
+class general_plugin_webmaster_test extends DokuWikiTest
+{
 
     protected $pluginsEnabled = array('webmaster');
 
     /**
      * Simple test to make sure the plugin.info.txt is in correct format
      */
-    public function test_plugininfo(): void {
+    public function test_plugininfo(): void
+    {
         $file = __DIR__ . '/../plugin.info.txt';
         $this->assertFileExists($file);
 
@@ -43,19 +47,22 @@ class general_plugin_webmaster_test extends DokuWikiTest {
         $this->assertArrayHasKey('url', $info);
 
         $this->assertEquals('webmaster', $info['base']);
-        $this->assertRegExp('/^https?:\/\//', $info['url']);
-        $this->assertTrue(mail_isvalid($info['email']));
-        $this->assertRegExp('/^\d\d\d\d-\d\d-\d\d$/', $info['date']);
+        $this->assertMatchesRegularExpression('/^https?:\/\//', $info['url']);
+        $this->assertTrue(MailUtils::isValid($info['email']));
+        $this->assertMatchesRegularExpression('/^\d\d\d\d-\d\d-\d\d$/', $info['date']);
         $this->assertTrue(false !== strtotime($info['date']));
     }
 
     /**
      * test if plugin is loaded.
      */
-    public function test_plugin_webmaster_isloaded() {
+    public function test_plugin_webmaster_isloaded()
+    {
         global $plugin_controller;
         $this->assertContains(
-            'webmaster', $plugin_controller->getList(), "webmaster plugin is loaded"
+            'webmaster',
+            $plugin_controller->getList(),
+            "webmaster plugin is loaded"
         );
     }
 }

@@ -1,7 +1,8 @@
 base   webmaster
 author Mark C. Prins
 email  mprins@users.sf.net
-date   2023-06-30
+date   2026-07-17
 name   webmaster tools plugin
 desc   Adds webmaster site verification keys for Google, Bing, Yandex and Pinterest to your wiki pages.
 url    https://dokuwiki.org/plugin:webmaster
+minphp 8.2
