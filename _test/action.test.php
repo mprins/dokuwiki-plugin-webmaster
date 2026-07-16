@@ -21,11 +21,13 @@
  * @group plugin_webmaster
  * @group plugins
  */
-class action_plugin_webmaster_test extends DokuWikiTest {
+class action_plugin_webmaster_test extends DokuWikiTest
+{
 
     protected $pluginsEnabled = array('webmaster');
 
-    public function setUp(): void {
+    public function setUp(): void
+    {
         global $conf;
 
         parent::setUp();
@@ -36,12 +38,17 @@ class action_plugin_webmaster_test extends DokuWikiTest {
         $conf ['plugin']['webmaster']['webmaster_pinterestkey'] = 'webmaster_pinterestkey';
     }
 
-    public function testHeaders(): void {
+    /**
+     * @throws Exception if any
+     */
+    public function testHeaders(): void
+    {
         $request  = new TestRequest();
         $response = $request->get(array('id' => 'wiki:dokuwiki'), '/doku.php');
 
         $this->assertNotFalse(
-            strpos($response->getContent(), 'DokuWiki'), 'DokuWiki was not a word in the output'
+            strpos($response->getContent(), 'DokuWiki'),
+            'DokuWiki was not a word in the output'
         );
 
         // check webmaster meta headers
